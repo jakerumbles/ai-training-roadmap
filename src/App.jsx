@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  PHASES, PH, PLAN, STEP, PINS, TRIPS, START, KIND, ITEM_MIN, ALL_PLAN_IDS,
+  PHASES, PH, PLAN, STEP, PINS, TRIPS, START, DAYS_OFF, KIND, ITEM_MIN, ALL_PLAN_IDS,
   addD, parse, todayS, nice, longD, daysBetween, weekStart, hm, clock, clockShort,
   MON, MONL, WD, WDL, entryOf, itemsFor, countable, phaseColor, linkOf,
 } from "./plan.js";
@@ -120,7 +120,7 @@ export default function App() {
     const before = data.days[ds] ? { ...data.days[ds] } : null;
     const undo = () => R.restoreDay(ds, before);
     if (act === "off") { R.setDay(ds, { state: "off" }); showToast(`${nice(ds)} is off. Everything after it moved back a day.`, undo); }
-    if (act === "on") { R.setDay(ds, { state: null }); showToast(`${nice(ds)} is back in the plan.`, undo); }
+    if (act === "on") { R.setDay(ds, { state: DAYS_OFF[ds] ? "on" : null }); showToast(`${nice(ds)} is back in the plan.`, undo); }
     if (act === "work") { R.setDay(ds, { state: "work" }); showToast(`You're studying ${nice(ds)}. The plan moved a day earlier.`, undo); }
     if (act === "rest") { R.setDay(ds, { state: null }); showToast(`${nice(ds)} is a rest day again.`, undo); }
   };

@@ -8,8 +8,9 @@
 export const START = "2026-12-17";
 
 /* Days that are off by default (trips, holidays). The "Can't make today"
-   button adds more in the browser. Format: "YYYY-MM-DD": "reason". */
-export const DAYS_OFF = {};
+   button adds more in the browser. Format: "YYYY-MM-DD": "reason".
+   A day off here and the same day off in the browser count once. */
+export const DAYS_OFF = { "2026-12-17": "Getting ready for the Poland trip. This day's work moved to your next study day." };
 
 export const LINKS = {
   introyt: ["Introduction to PyTorch videos", "https://docs.pytorch.org/tutorials/beginner/introyt.html"],
