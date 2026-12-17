@@ -42,7 +42,7 @@ export const PHASES = [
   { id: "a1", name: "CS336 Assignment 1: basics", short: "A1 Basics", color: "#9d8cff", sd: "hi", drill: true,
     goal: "Tokenizer, transformer, optimizer and training loop from scratch, then train a small model.",
     links: ["cs336", "gh", "nanochat"], steps: [
-    ["setup", "Read the Assignment 1 handout, set up the repo and run the tests", 1, "Note every function the tests expect before writing code.", ["gh"]],
+    ["setup", "Read the Assignment 1 handout, set up the repo and run the tests", 2, "The handout is long, so read it properly first. Note every function the tests expect before writing code.", ["gh"]],
     ["bpe", "BPE tokenizer training: pre-tokenization and merges", 3, "Plain Python first, then make it fast enough for the full dataset."],
     ["bpe-run", "Train BPE on TinyStories and the OpenWebText sample, profile and speed up", 2, ""],
     ["tok", "Tokenizer encode and decode, special tokens, streaming encode", 1, ""],
@@ -61,13 +61,13 @@ export const PHASES = [
   { id: "a2", name: "CS336 Assignment 2: systems", short: "A2 Systems", color: "#ff7eb6", sd: "classic", drill: true,
     goal: "Profiling, a Triton FlashAttention-2 kernel and distributed training.",
     links: ["cs336", "gh", "gpumode", "ultra"], steps: [
-    ["setup", "Read the handout, set up, CS336 lectures on GPUs and kernels", 2, "", ["cs336", "gpumode"]],
+    ["setup", "Read the handout, set up, CS336 lectures on GPUs and kernels", 3, "", ["cs336", "gpumode"]],
     ["bench", "Benchmark and profile your Assignment 1 model", 2, "Timing first, then a profiler trace. Find where the time goes."],
     ["mp", "Mixed precision and memory profiling", 2, ""],
     ["fa-pt", "FlashAttention-2 forward in plain PyTorch", 2, ""],
     ["fa-tr", "FlashAttention-2 forward in Triton", 3, ""],
     ["fa-bw", "FlashAttention-2 backward and benchmark against PyTorch attention", 2, ""],
-    ["par", "CS336 lectures on parallelism, Ultra-Scale Playbook", 2, "", ["cs336", "ultra"]],
+    ["par", "CS336 lectures on parallelism, Ultra-Scale Playbook", 3, "", ["cs336", "ultra"]],
     ["ddp", "Distributed data parallel: naive all-reduce, then overlapped and bucketed", 4, ""],
     ["shard", "Optimizer state sharding", 2, ""],
     ["wr", "Benchmarks and write-up", 1, ""],
@@ -159,13 +159,13 @@ const TRIP = "Poland trip";
 export const PINS = {
   "2026-12-19": { extra: [{ id: "pin.dl", title: "Download CS336 lectures 1 to 3 for the flight", m: 15, links: ["cs336"] }] },
   "2026-12-20": { replace: true, label: TRIP, items: [{ id: "pl.l1", title: "CS336 lecture 1, on the flight", m: 90, links: ["cs336"] }] },
-  "2026-12-21": { replace: true, label: TRIP, items: [{ id: "pl.r12", title: "RLHF Book chapters 1 and 2", m: 75, links: ["rlhf"] }, { id: "pl.py21", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
+  "2026-12-21": { replace: true, label: TRIP, items: [{ id: "pl.r12", title: "RLHF Book chapters 1 and 2", m: 120, links: ["rlhf"] }, { id: "pl.py21", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
   "2026-12-22": { replace: true, label: TRIP, items: [{ id: "pl.l2", title: "CS336 lecture 2", m: 90, links: ["cs336"] }, { id: "pl.py22", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
-  "2026-12-23": { replace: true, label: TRIP, items: [{ id: "pl.r34", title: "RLHF Book chapters 3 and 4", m: 75, links: ["rlhf"] }, { id: "pl.py23", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
+  "2026-12-23": { replace: true, label: TRIP, items: [{ id: "pl.r34", title: "RLHF Book chapters 3 and 4", m: 120, links: ["rlhf"] }, { id: "pl.py23", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
   "2026-12-24": { replace: true, label: "Christmas Eve", items: [] },
   "2026-12-25": { replace: true, label: "Christmas", items: [] },
   "2026-12-26": { replace: true, label: TRIP, items: [{ id: "pl.l3", title: "CS336 lecture 3", m: 90, links: ["cs336"] }, { id: "pl.py26", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
-  "2026-12-27": { replace: true, label: TRIP, items: [{ id: "pl.r56", title: "RLHF Book chapters 5 and 6, on the flight home", m: 75, links: ["rlhf"] }] },
+  "2026-12-27": { replace: true, label: TRIP, items: [{ id: "pl.r56", title: "RLHF Book chapters 5 and 6, on the flight home", m: 120, links: ["rlhf"] }] },
 };
 export const TRIPS = [{ label: "Poland", start: "2026-12-20", end: "2026-12-27" }];
 
@@ -203,20 +203,21 @@ const HI = (path) => "https://www.hellointerview.com" + path;
 /* The 14-session Hello Interview plan (from the system design prep task).
    tier is "Free" or "Premium" and shows as a badge on the slot. */
 export const HI_PLAN = [
-  { title: "System Design in a Hurry: introduction and the delivery framework", tier: "Free", detail: "Read both pages and learn the order you walk an interviewer through.", links: [["Introduction", HI("/learn/system-design/in-a-hurry/introduction")], ["Delivery framework", HI("/learn/system-design/in-a-hurry/delivery")]] },
-  { title: "System Design in a Hurry: core concepts and key technologies", tier: "Free", detail: "Skim what you know from backend work, slow down on what you don't.", links: [["Core concepts", HI("/learn/system-design/in-a-hurry/core-concepts")], ["Key technologies", HI("/learn/system-design/in-a-hurry/key-technologies")]] },
-  { title: "Guided Practice: Bitly", tier: "Free", detail: "The one Guided Practice problem you can do without Premium. Read the write-up after.", links: [["Guided Practice: Bitly", HI("/practice/system-design/bitly")], ["Bitly write-up", HI("/learn/system-design/problem-breakdowns/bitly")]] },
-  { title: "Guided Practice: Dropbox", tier: "Premium", detail: "Press Start on Dropbox in the Guided Practice list. The write-up is free if you want it after.", links: [["Guided Practice list", HI("/practice/system-design")], ["Dropbox write-up", HI("/learn/system-design/problem-breakdowns/dropbox")]] },
-  { title: "Mock with Claude: live map of drone telemetry", tier: "Free", detail: "Ask Claude for a 45-minute mock: thousands of drones send position updates every second, operators watch a live map. Then rewrite your weakest step." },
-  { title: "Guided Practice: Ticketmaster", tier: "Premium", detail: "Press Start on Ticketmaster in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["Ticketmaster write-up", HI("/learn/system-design/problem-breakdowns/ticketmaster")]] },
-  { title: "Guided Practice: FB News Feed", tier: "Premium", detail: "Press Start on FB News Feed in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["News Feed write-up", HI("/learn/system-design/problem-breakdowns/fb-news-feed")]] },
-  { title: "Mock with Claude: sending commands over a flaky network", tier: "Free", detail: "Ask Claude for a 45-minute mock: send tasks to field devices that drop off the network, and make sure each task runs exactly once. Then rewrite your weakest step." },
-  { title: "Guided Practice: WhatsApp", tier: "Premium", detail: "Press Start on WhatsApp in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["WhatsApp write-up", HI("/learn/system-design/problem-breakdowns/whatsapp")]] },
-  { title: "Guided Practice: Uber", tier: "Premium", detail: "Press Start on Uber in the Guided Practice list. It's a Hard one.", links: [["Guided Practice list", HI("/practice/system-design")], ["Uber write-up", HI("/learn/system-design/problem-breakdowns/uber")]] },
-  { title: "Mock with Claude: sensor data pipeline for many sites", tier: "Free", detail: "Ask Claude for a 45-minute mock: collect sensor readings from hundreds of sites, store them, and alert within seconds. Then rewrite your weakest step." },
-  { title: "Hello Interview AI mock interview, 1 of 2", tier: "Premium", detail: "A full mock with Hello Interview's AI interviewer. The Live Practice page shows how many your plan includes.", links: [["Live Practice", HI("/live")]] },
-  { title: "Hello Interview AI mock interview, 2 of 2", tier: "Premium", detail: "Pick a problem you haven't seen. Compare the feedback with your first mock.", links: [["Live Practice", HI("/live")]] },
-  { title: "Peer mock interview", tier: "Free", detail: "One mock with a person, a friend or a peer mock site, on a problem from the Guided Practice list you haven't done." },
+  { title: "System Design in a Hurry: introduction and the delivery framework", m: 90, tier: "Free", detail: "Read both pages and learn the order you walk an interviewer through.", links: [["Introduction", HI("/learn/system-design/in-a-hurry/introduction")], ["Delivery framework", HI("/learn/system-design/in-a-hurry/delivery")]] },
+  { title: "System Design in a Hurry: core concepts", m: 90, tier: "Free", detail: "A long page. Take your time and reread what's new to you.", links: [["Core concepts", HI("/learn/system-design/in-a-hurry/core-concepts")]] },
+  { title: "System Design in a Hurry: key technologies", tier: "Free", detail: "The longest page in the course. Go slowly on anything you haven't used, and finish it the next day if it runs over.", m: 120, links: [["Key technologies", HI("/learn/system-design/in-a-hurry/key-technologies")]] },
+  { title: "Guided Practice: Bitly", m: 90, tier: "Free", detail: "The one Guided Practice problem you can do without Premium. Read the write-up after.", links: [["Guided Practice: Bitly", HI("/practice/system-design/bitly")], ["Bitly write-up", HI("/learn/system-design/problem-breakdowns/bitly")]] },
+  { title: "Guided Practice: Dropbox", m: 90, tier: "Premium", detail: "Press Start on Dropbox in the Guided Practice list. The write-up is free if you want it after.", links: [["Guided Practice list", HI("/practice/system-design")], ["Dropbox write-up", HI("/learn/system-design/problem-breakdowns/dropbox")]] },
+  { title: "Mock with Claude: live map of drone telemetry", m: 60, tier: "Free", detail: "Ask Claude for a 45-minute mock: thousands of drones send position updates every second, operators watch a live map. Then rewrite your weakest step." },
+  { title: "Guided Practice: Ticketmaster", m: 90, tier: "Premium", detail: "Press Start on Ticketmaster in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["Ticketmaster write-up", HI("/learn/system-design/problem-breakdowns/ticketmaster")]] },
+  { title: "Guided Practice: FB News Feed", m: 90, tier: "Premium", detail: "Press Start on FB News Feed in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["News Feed write-up", HI("/learn/system-design/problem-breakdowns/fb-news-feed")]] },
+  { title: "Mock with Claude: sending commands over a flaky network", m: 60, tier: "Free", detail: "Ask Claude for a 45-minute mock: send tasks to field devices that drop off the network, and make sure each task runs exactly once. Then rewrite your weakest step." },
+  { title: "Guided Practice: WhatsApp", m: 90, tier: "Premium", detail: "Press Start on WhatsApp in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["WhatsApp write-up", HI("/learn/system-design/problem-breakdowns/whatsapp")]] },
+  { title: "Guided Practice: Uber", m: 90, tier: "Premium", detail: "Press Start on Uber in the Guided Practice list. It's a Hard one.", links: [["Guided Practice list", HI("/practice/system-design")], ["Uber write-up", HI("/learn/system-design/problem-breakdowns/uber")]] },
+  { title: "Mock with Claude: sensor data pipeline for many sites", m: 60, tier: "Free", detail: "Ask Claude for a 45-minute mock: collect sensor readings from hundreds of sites, store them, and alert within seconds. Then rewrite your weakest step." },
+  { title: "Hello Interview AI mock interview, 1 of 2", m: 60, tier: "Premium", detail: "A full mock with Hello Interview's AI interviewer. The Live Practice page shows how many your plan includes.", links: [["Live Practice", HI("/live")]] },
+  { title: "Hello Interview AI mock interview, 2 of 2", m: 60, tier: "Premium", detail: "Pick a problem you haven't seen. Compare the feedback with your first mock.", links: [["Live Practice", HI("/live")]] },
+  { title: "Peer mock interview", m: 60, tier: "Free", detail: "One mock with a person, a friend or a peer mock site, on a problem from the Guided Practice list you haven't done." },
 ];
 
 /* ===================== END OF PLAN DATA ===================== */
