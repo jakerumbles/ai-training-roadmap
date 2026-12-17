@@ -6,6 +6,7 @@ pushes the rest of the plan back a day.
 
 ## How it works
 - The whole plan lives in `src/plan.js`: phases, steps, pinned trip days and `DAYS_OFF`.
+- The Overview page text lives in `src/overview.js`. It describes the plan as it stands, so update it whenever `src/plan.js` changes.
 - Progress (check-offs, days off, notes, settings) is saved in the browser's local storage.
   Settings > Download backup saves it to a file.
 - Checkmarks are saved against step keys, so keep keys stable when editing the plan.

@@ -420,3 +420,20 @@ button.g-label:not(:disabled):hover { background: var(--hover); }
   .tl-hour span { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- overview ---------- */
+.overview { max-width: 860px; }
+.ov-card { padding: 34px 38px; display: flex; flex-direction: column; gap: 30px; }
+.ov-sec h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+.ov-sec p { font-size: 15.5px; line-height: 1.65; color: var(--text2); max-width: 68ch; }
+.ov-sec p + p { margin-top: 10px; }
+.ov-phases { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.ov-phases li { padding-left: 14px; border-left: 3px solid var(--pc); }
+.ov-ph-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+.ov-ph-head b { font-size: 15px; font-weight: 650; }
+.ov-ph-head .dot { display: none; }
+.ov-phases p { font-size: 14.5px; line-height: 1.55; }
+.ov-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.ov-list li { font-size: 15px; line-height: 1.55; color: var(--text2); max-width: 68ch; }
+.ov-list li::marker { color: var(--accent); }
+@container (max-width: 560px) { .ov-card { padding: 22px 20px; gap: 24px; } }

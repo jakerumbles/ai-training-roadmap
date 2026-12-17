@@ -2,6 +2,7 @@
    PLAN DATA — the whole schedule lives here.
    To change the plan, edit this file and rebuild (npm run build).
    Ticked progress is saved against item ids, so keep step keys stable.
+   When the plan changes, update src/overview.js to match.
    ===================================================================== */
 
 export const START = "2026-12-17";

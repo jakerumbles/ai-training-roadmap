@@ -5,6 +5,7 @@ import {
   MON, MONL, WD, WDL, entryOf, itemsFor, countable, phaseColor, linkOf,
 } from "./plan.js";
 import { useRoadmap } from "./store.js";
+import { INTRO, PHASE_PLAIN, SECTIONS } from "./overview.js";
 
 /* ---------------- small pieces ---------------- */
 const Icon = ({ d, size = 18 }) => (
@@ -14,6 +15,7 @@ const I = {
   today: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
   week: <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4M8 13v4M12 13v4M16 13v4" /></>,
   cal: <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4" /><circle cx="8" cy="14" r=".6" fill="currentColor" /><circle cx="12" cy="14" r=".6" fill="currentColor" /><circle cx="16" cy="14" r=".6" fill="currentColor" /><circle cx="8" cy="18" r=".6" fill="currentColor" /><circle cx="12" cy="18" r=".6" fill="currentColor" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
   road: <><path d="M4 6h10M4 12h16M4 18h7" /><circle cx="17" cy="6" r="2" /><circle cx="14" cy="18" r="2" /></>,
   gear: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></>,
   left: <path d="M15 18l-6-6 6-6" />,
@@ -143,9 +145,10 @@ export default function App() {
         {view === "week" && <WeekView ctx={ctx} />}
         {view === "calendar" && <CalendarView ctx={ctx} />}
         {view === "roadmap" && <RoadmapView ctx={ctx} />}
+        {view === "overview" && <OverviewView ctx={ctx} />}
         <footer className="foot">
           <p>Saved in this browser on this Mac. Use Settings to download a backup now and then.</p>
-          <p>Tell Claude what you finished or which days to move, and it can send you an updated plan.</p>
+          <p>When the plan changes, tell Claude and it updates this site. Your progress stays.</p>
         </footer>
       </main>
       {settingsOpen && <Settings ctx={ctx} theme={theme} setTheme={setTheme} close={() => setSettingsOpen(false)} />}
@@ -160,7 +163,7 @@ export default function App() {
 }
 function routeFromHash() {
   const h = location.hash.replace("#", "");
-  return ["today", "week", "calendar", "roadmap"].includes(h) ? h : "today";
+  return ["today", "week", "calendar", "roadmap", "overview"].includes(h) ? h : "today";
 }
 
 /* ---------------- sidebar ---------------- */
@@ -168,7 +171,7 @@ function Sidebar({ view, go, ctx, theme, setTheme, openSettings }) {
   const { S, data, total, streak, curPhase } = ctx;
   const pd = phaseDone(data, curPhase);
   const [ps, pe] = phaseRange(S, curPhase);
-  const nav = [["today", "Today", I.today], ["week", "Week", I.week], ["calendar", "Calendar", I.cal], ["roadmap", "Roadmap", I.road]];
+  const nav = [["today", "Today", I.today], ["week", "Week", I.week], ["calendar", "Calendar", I.cal], ["roadmap", "Roadmap", I.road], ["overview", "Overview", I.info]];
   return (
     <aside className="side">
       <div className="brand">
@@ -614,6 +617,44 @@ function CalendarView({ ctx }) {
           })}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ---------------- OVERVIEW ---------------- */
+function OverviewView({ ctx }) {
+  const { S } = ctx;
+  const hours = Math.round(PLAN.length * 2 * 2.5);
+  return (
+    <div className="view overview">
+      <PageHead kicker={`${nice(START)} to ${nice(S.end)} · ${PLAN.length} study days · about ${hours} hours of deep work`} title="Overview" />
+      <article className="card ov-card">
+        <section className="ov-sec">
+          <h2>What this course is</h2>
+          <p>{INTRO}</p>
+        </section>
+        <section className="ov-sec">
+          <h2>What you're studying</h2>
+          <ol className="ov-phases">
+            {PHASES.map((ph) => {
+              const [a, b] = phaseRange(S, ph);
+              return (
+                <li key={ph.id} style={{ "--pc": ph.color }}>
+                  <div className="ov-ph-head"><Dot color={ph.color} /><b>{ph.name}</b><span className="mut small">{nice(a)} – {nice(b)}</span></div>
+                  <p>{PHASE_PLAIN[ph.id] || ph.goal}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+        {SECTIONS.map((sec) => (
+          <section key={sec.h} className="ov-sec">
+            <h2>{sec.h}</h2>
+            {(sec.p || []).map((t, i) => <p key={i}>{t}</p>)}
+            {sec.list && <ul className="ov-list">{sec.list.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+          </section>
+        ))}
+      </article>
     </div>
   );
 }
