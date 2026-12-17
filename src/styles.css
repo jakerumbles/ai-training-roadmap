@@ -447,3 +447,6 @@ button.g-label:not(:disabled):hover { background: var(--hover); }
 .blk-title a svg { margin-left: 6px; vertical-align: -1px; opacity: .7; }
 .blk-title .xlink { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 10px; border-bottom: 1px dashed var(--line2); text-decoration: none; }
 .blk-title .xlink:hover { color: var(--text); }
+.blk.compact .blk-title { display: flex; align-items: center; }
+.blk.compact .blk-title .tt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blk.compact .blk-title .tier, .blk.compact .blk-title .xlink, .blk.compact .blk-title .opt { flex: none; }

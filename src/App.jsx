@@ -404,7 +404,7 @@ function Timeline({ ctx, items, isToday, nowM }) {
                   <span className="blk-kind">{KIND[x.kind]?.label}{x.part ? ` · ${x.part}` : ""}</span>
                   <span className="blk-time">{clock(x.s)} – {clock(x.s + x.m)}</span>
                 </div>
-                <div className="blk-title" title={compact && x.detail ? x.detail : undefined}>{compact && firstLink(x) ? <a href={firstLink(x)[1]} target="_blank" rel="noopener noreferrer">{x.title}<Icon d={I.link} size={13} /></a> : x.title}{x.opt && <span className="opt">optional</span>}{x.tier && <span className={`tier ${x.tier.toLowerCase()}`}>{x.tier}</span>}{compact && (x.links || []).slice(1).map(linkOf).filter(Boolean).map(([l, u]) => <a key={u} className="xlink" href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
+                <div className="blk-title" title={compact && x.detail ? x.detail : undefined}><span className="tt">{compact && firstLink(x) ? <a href={firstLink(x)[1]} target="_blank" rel="noopener noreferrer">{x.title}<Icon d={I.link} size={13} /></a> : x.title}</span>{x.opt && <span className="opt">optional</span>}{x.tier && <span className={`tier ${x.tier.toLowerCase()}`}>{x.tier}</span>}{compact && (x.links || []).slice(1).map(linkOf).filter(Boolean).map(([l, u]) => <a key={u} className="xlink" href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
                 {!compact && x.detail && <p className="blk-detail">{x.detail}</p>}
                 {!compact && <Links keys={x.links} />}
               </div>
