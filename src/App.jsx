@@ -57,6 +57,7 @@ const Links = ({ keys }) => {
   if (!ls.length) return null;
   return <div className="links">{ls.map(([t, u]) => <a key={u} href={u} target="_blank" rel="noopener noreferrer"><Icon d={I.link} size={13} />{t}</a>)}</div>;
 };
+const firstLink = (x) => (x.links || []).map(linkOf).find(Boolean);
 const Dot = ({ color }) => <span className="dot" style={{ background: color }} />;
 
 /* ---------------- helpers over state ---------------- */
@@ -403,7 +404,7 @@ function Timeline({ ctx, items, isToday, nowM }) {
                   <span className="blk-kind">{KIND[x.kind]?.label}{x.part ? ` · ${x.part}` : ""}</span>
                   <span className="blk-time">{clock(x.s)} – {clock(x.s + x.m)}</span>
                 </div>
-                <div className="blk-title">{x.title}{x.opt && <span className="opt">optional</span>}</div>
+                <div className="blk-title" title={compact && x.detail ? x.detail : undefined}>{compact && firstLink(x) ? <a href={firstLink(x)[1]} target="_blank" rel="noopener noreferrer">{x.title}<Icon d={I.link} size={13} /></a> : x.title}{x.opt && <span className="opt">optional</span>}{x.tier && <span className={`tier ${x.tier.toLowerCase()}`}>{x.tier}</span>}{compact && (x.links || []).slice(1).map(linkOf).filter(Boolean).map(([l, u]) => <a key={u} className="xlink" href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
                 {!compact && x.detail && <p className="blk-detail">{x.detail}</p>}
                 {!compact && <Links keys={x.links} />}
               </div>
@@ -428,7 +429,7 @@ function ItemList({ ctx, items }) {
             <Check on={done} onClick={() => R.toggle(x.id)} label={x.title} />
             <div className="blk-body">
               <div className="blk-meta"><span className="blk-kind">{KIND[x.kind]?.label}</span><span className="blk-time">{hm(x.m)}, any time</span></div>
-              <div className="blk-title">{x.title}{x.opt && <span className="opt">optional</span>}</div>
+              <div className="blk-title">{x.title}{x.opt && <span className="opt">optional</span>}{x.tier && <span className={`tier ${x.tier.toLowerCase()}`}>{x.tier}</span>}</div>
               {x.detail && <p className="blk-detail">{x.detail}</p>}
               <Links keys={x.links} />
             </div>
@@ -554,8 +555,8 @@ function WeekView({ ctx }) {
                       <div key={x.id} className={`witem ${done ? "done" : ""} ${x.kind === "deep" ? "deep" : ""}`} style={{ "--k": k }}>
                         <Check size="sm" on={done} onClick={() => R.toggle(x.id)} label={x.title} />
                         <div>
-                          <div className="wi-title">{x.title}</div>
-                          <div className="wi-meta">{x.s != null ? clock(x.s) : "Any time"} · {hm(x.m)}{x.part ? ` · ${x.part.replace("Part ", "").replace(" of ", "/")}` : ""}{x.opt ? " · optional" : ""}</div>
+                          <div className="wi-title">{firstLink(x) && x.kind !== "deep" ? <a href={firstLink(x)[1]} target="_blank" rel="noopener noreferrer">{x.title}</a> : x.title}</div>
+                          <div className="wi-meta">{x.s != null ? clock(x.s) : "Any time"} · {hm(x.m)}{x.part ? ` · ${x.part.replace("Part ", "").replace(" of ", "/")}` : ""}{x.opt ? " · optional" : ""}{x.tier ? ` · ${x.tier}` : ""}</div>
                         </div>
                       </div>
                     );

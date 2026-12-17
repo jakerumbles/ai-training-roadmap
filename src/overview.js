@@ -29,7 +29,7 @@ export const SECTIONS = [
   {
     h: "How each day works",
     p: [
-      "Two 2.5-hour deep-work blocks on the current phase, plus three short practice slots: a coding interview problem, an ML drill (writing a piece like attention from memory) and a system design question. Sundays are rest days.",
+      "Two 2.5-hour deep-work blocks on the current phase, plus three short practice slots: a NeetCode 150 problem (Python, Rust on Fridays), an ML drill (writing a piece like attention from memory) and a system design question. System design starts with 14 Hello Interview sessions: the first three are free, and Guided Practice from session 4 needs Premium. Each slot links its exact problem or lesson. Sundays are rest days.",
     ],
   },
   {

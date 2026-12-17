@@ -174,6 +174,51 @@ const DRILLS = ["Numerically stable softmax", "Cross-entropy loss from logits", 
 const ML_SD = ["an LLM inference service", "a training data pipeline", "an eval harness", "a GPU scheduler for many training jobs", "a multi-tenant serving platform with autoscaling", "an RL rollout system", "batch inference over a large dataset", "a checkpointing system for long training runs"];
 const SD = ["a rate limiter", "a distributed job scheduler", "a key-value store", "a chat system", "a news feed", "a web crawler", "a notification service", "a metrics and logging pipeline", "a URL shortener", "a ride-sharing dispatch service"];
 
+/* NeetCode 150, in NeetCode's own order within each pattern. Each entry:
+   [problem, NeetCode page slug, difficulty E/M/H]. Coding slots take the
+   next problem in that day's pattern; trip days get leftovers. */
+export const NEETCODE = {
+  "Arrays and hashing": [["Contains Duplicate", "duplicate-integer", "E"], ["Valid Anagram", "is-anagram", "E"], ["Two Sum", "two-integer-sum", "E"], ["Group Anagrams", "anagram-groups", "M"], ["Top K Frequent Elements", "top-k-elements-in-list", "M"], ["Encode and Decode Strings", "string-encode-and-decode", "M"], ["Product of Array Except Self", "products-of-array-discluding-self", "M"], ["Valid Sudoku", "valid-sudoku", "M"], ["Longest Consecutive Sequence", "longest-consecutive-sequence", "M"]],
+  "Two pointers": [["Valid Palindrome", "is-palindrome", "E"], ["Two Sum II Input Array Is Sorted", "two-integer-sum-ii", "M"], ["3Sum", "three-integer-sum", "M"], ["Container With Most Water", "max-water-container", "M"], ["Trapping Rain Water", "trapping-rain-water", "H"]],
+  "Sliding window": [["Best Time to Buy and Sell Stock", "buy-and-sell-crypto", "E"], ["Longest Substring Without Repeating Characters", "longest-substring-without-duplicates", "M"], ["Longest Repeating Character Replacement", "longest-repeating-substring-with-replacement", "M"], ["Permutation in String", "permutation-string", "M"], ["Minimum Window Substring", "minimum-window-with-characters", "H"], ["Sliding Window Maximum", "sliding-window-maximum", "H"]],
+  "Stack": [["Valid Parentheses", "validate-parentheses", "E"], ["Min Stack", "minimum-stack", "M"], ["Evaluate Reverse Polish Notation", "evaluate-reverse-polish-notation", "M"], ["Daily Temperatures", "daily-temperatures", "M"], ["Car Fleet", "car-fleet", "M"], ["Largest Rectangle in Histogram", "largest-rectangle-in-histogram", "H"]],
+  "Binary search": [["Binary Search", "binary-search", "E"], ["Search a 2D Matrix", "search-2d-matrix", "M"], ["Koko Eating Bananas", "eating-bananas", "M"], ["Find Minimum in Rotated Sorted Array", "find-minimum-in-rotated-sorted-array", "M"], ["Search in Rotated Sorted Array", "find-target-in-rotated-sorted-array", "M"], ["Time Based Key Value Store", "time-based-key-value-store", "M"], ["Median of Two Sorted Arrays", "median-of-two-sorted-arrays", "H"]],
+  "Linked list": [["Reverse Linked List", "reverse-a-linked-list", "E"], ["Merge Two Sorted Lists", "merge-two-sorted-linked-lists", "E"], ["Linked List Cycle", "linked-list-cycle-detection", "E"], ["Reorder List", "reorder-linked-list", "M"], ["Remove Nth Node From End of List", "remove-node-from-end-of-linked-list", "M"], ["Copy List With Random Pointer", "copy-linked-list-with-random-pointer", "M"], ["Add Two Numbers", "add-two-numbers", "M"], ["Find the Duplicate Number", "find-duplicate-integer", "M"], ["LRU Cache", "lru-cache", "M"], ["Merge K Sorted Lists", "merge-k-sorted-linked-lists", "H"], ["Reverse Nodes in K Group", "reverse-nodes-in-k-group", "H"]],
+  "Trees": [["Invert Binary Tree", "invert-a-binary-tree", "E"], ["Maximum Depth of Binary Tree", "depth-of-binary-tree", "E"], ["Diameter of Binary Tree", "binary-tree-diameter", "E"], ["Balanced Binary Tree", "balanced-binary-tree", "E"], ["Same Tree", "same-binary-tree", "E"], ["Subtree of Another Tree", "subtree-of-a-binary-tree", "E"], ["Lowest Common Ancestor of a Binary Search Tree", "lowest-common-ancestor-in-binary-search-tree", "M"], ["Binary Tree Level Order Traversal", "level-order-traversal-of-binary-tree", "M"], ["Binary Tree Right Side View", "binary-tree-right-side-view", "M"], ["Count Good Nodes in Binary Tree", "count-good-nodes-in-binary-tree", "M"], ["Validate Binary Search Tree", "valid-binary-search-tree", "M"], ["Kth Smallest Element in a BST", "kth-smallest-integer-in-bst", "M"], ["Construct Binary Tree from Preorder and Inorder Traversal", "binary-tree-from-preorder-and-inorder-traversal", "M"], ["Binary Tree Maximum Path Sum", "binary-tree-maximum-path-sum", "H"], ["Serialize and Deserialize Binary Tree", "serialize-and-deserialize-binary-tree", "H"]],
+  "Tries": [["Implement Trie Prefix Tree", "implement-prefix-tree", "M"], ["Design Add and Search Words Data Structure", "design-word-search-data-structure", "M"], ["Word Search II", "search-for-word-ii", "H"]],
+  "Heap and priority queue": [["Kth Largest Element in a Stream", "kth-largest-integer-in-a-stream", "E"], ["Last Stone Weight", "last-stone-weight", "E"], ["K Closest Points to Origin", "k-closest-points-to-origin", "M"], ["Kth Largest Element in an Array", "kth-largest-element-in-an-array", "M"], ["Task Scheduler", "task-scheduling", "M"], ["Design Twitter", "design-twitter-feed", "M"], ["Find Median From Data Stream", "find-median-in-a-data-stream", "H"]],
+  "Backtracking": [["Subsets", "subsets", "M"], ["Combination Sum", "combination-target-sum", "M"], ["Combination Sum II", "combination-target-sum-ii", "M"], ["Permutations", "permutations", "M"], ["Subsets II", "subsets-ii", "M"], ["Generate Parentheses", "generate-parentheses", "M"], ["Word Search", "search-for-word", "M"], ["Palindrome Partitioning", "palindrome-partitioning", "M"], ["Letter Combinations of a Phone Number", "combinations-of-a-phone-number", "M"], ["N Queens", "n-queens", "H"]],
+  "Graphs": [["Number of Islands", "count-number-of-islands", "M"], ["Max Area of Island", "max-area-of-island", "M"], ["Clone Graph", "clone-graph", "M"], ["Walls and Gates", "islands-and-treasure", "M"], ["Rotting Oranges", "rotting-fruit", "M"], ["Pacific Atlantic Water Flow", "pacific-atlantic-water-flow", "M"], ["Surrounded Regions", "surrounded-regions", "M"], ["Course Schedule", "course-schedule", "M"], ["Course Schedule II", "course-schedule-ii", "M"], ["Graph Valid Tree", "valid-tree", "M"], ["Number of Connected Components in an Undirected Graph", "count-connected-components", "M"], ["Redundant Connection", "redundant-connection", "M"], ["Word Ladder", "word-ladder", "H"]],
+  "Advanced graphs": [["Network Delay Time", "network-delay-time", "M"], ["Reconstruct Itinerary", "reconstruct-flight-path", "H"], ["Min Cost to Connect All Points", "min-cost-to-connect-points", "M"], ["Swim in Rising Water", "swim-in-rising-water", "H"], ["Alien Dictionary", "foreign-dictionary", "H"], ["Cheapest Flights Within K Stops", "cheapest-flight-path", "M"]],
+  "1-D dynamic programming": [["Climbing Stairs", "climbing-stairs", "E"], ["Min Cost Climbing Stairs", "min-cost-climbing-stairs", "E"], ["House Robber", "house-robber", "M"], ["House Robber II", "house-robber-ii", "M"], ["Longest Palindromic Substring", "longest-palindromic-substring", "M"], ["Palindromic Substrings", "palindromic-substrings", "M"], ["Decode Ways", "decode-ways", "M"], ["Coin Change", "coin-change", "M"], ["Maximum Product Subarray", "maximum-product-subarray", "M"], ["Word Break", "word-break", "M"], ["Longest Increasing Subsequence", "longest-increasing-subsequence", "M"], ["Partition Equal Subset Sum", "partition-equal-subset-sum", "M"]],
+  "2-D dynamic programming": [["Unique Paths", "count-paths", "M"], ["Longest Common Subsequence", "longest-common-subsequence", "M"], ["Best Time to Buy and Sell Stock with Cooldown", "buy-and-sell-crypto-with-cooldown", "M"], ["Coin Change II", "coin-change-ii", "M"], ["Target Sum", "target-sum", "M"], ["Interleaving String", "interleaving-string", "M"], ["Longest Increasing Path in a Matrix", "longest-increasing-path-in-matrix", "H"], ["Distinct Subsequences", "count-subsequences", "H"], ["Edit Distance", "edit-distance", "M"], ["Burst Balloons", "burst-balloons", "H"], ["Regular Expression Matching", "regular-expression-matching", "H"]],
+  "Greedy": [["Maximum Subarray", "maximum-subarray", "M"], ["Jump Game", "jump-game", "M"], ["Jump Game II", "jump-game-ii", "M"], ["Gas Station", "gas-station", "M"], ["Hand of Straights", "hand-of-straights", "M"], ["Merge Triplets to Form Target Triplet", "merge-triplets-to-form-target", "M"], ["Partition Labels", "partition-labels", "M"], ["Valid Parenthesis String", "valid-parenthesis-string", "M"]],
+  "Intervals": [["Insert Interval", "insert-new-interval", "M"], ["Merge Intervals", "merge-intervals", "M"], ["Non Overlapping Intervals", "non-overlapping-intervals", "M"], ["Meeting Rooms", "meeting-schedule", "E"], ["Meeting Rooms II", "meeting-schedule-ii", "M"], ["Minimum Interval to Include Each Query", "minimum-interval-including-query", "H"]],
+  "Bit manipulation": [["Single Number", "single-number", "E"], ["Number of 1 Bits", "number-of-one-bits", "E"], ["Counting Bits", "counting-bits", "E"], ["Reverse Bits", "reverse-bits", "E"], ["Missing Number", "missing-number", "E"], ["Sum of Two Integers", "sum-of-two-integers", "M"], ["Reverse Integer", "reverse-integer", "M"]],
+  "Math and geometry": [["Rotate Image", "rotate-matrix", "M"], ["Spiral Matrix", "spiral-matrix", "M"], ["Set Matrix Zeroes", "set-zeroes-in-matrix", "M"], ["Happy Number", "non-cyclical-number", "E"], ["Plus One", "plus-one", "E"], ["Pow(x, n)", "pow-x-n", "M"], ["Multiply Strings", "multiply-strings", "M"], ["Detect Squares", "count-squares", "M"]],
+};
+const NC = (slug) => "https://neetcode.io/problems/" + slug + "/question?list=neetcode150";
+const HI = (path) => "https://www.hellointerview.com" + path;
+
+/* The 14-session Hello Interview plan (from the system design prep task).
+   tier is "Free" or "Premium" and shows as a badge on the slot. */
+export const HI_PLAN = [
+  { title: "System Design in a Hurry: introduction and the delivery framework", tier: "Free", detail: "Read both pages and learn the order you walk an interviewer through.", links: [["Introduction", HI("/learn/system-design/in-a-hurry/introduction")], ["Delivery framework", HI("/learn/system-design/in-a-hurry/delivery")]] },
+  { title: "System Design in a Hurry: core concepts and key technologies", tier: "Free", detail: "Skim what you know from backend work, slow down on what you don't.", links: [["Core concepts", HI("/learn/system-design/in-a-hurry/core-concepts")], ["Key technologies", HI("/learn/system-design/in-a-hurry/key-technologies")]] },
+  { title: "Guided Practice: Bitly", tier: "Free", detail: "The one Guided Practice problem you can do without Premium. Read the write-up after.", links: [["Guided Practice: Bitly", HI("/practice/system-design/bitly")], ["Bitly write-up", HI("/learn/system-design/problem-breakdowns/bitly")]] },
+  { title: "Guided Practice: Dropbox", tier: "Premium", detail: "Press Start on Dropbox in the Guided Practice list. The write-up is free if you want it after.", links: [["Guided Practice list", HI("/practice/system-design")], ["Dropbox write-up", HI("/learn/system-design/problem-breakdowns/dropbox")]] },
+  { title: "Mock with Claude: live map of drone telemetry", tier: "Free", detail: "Ask Claude for a 45-minute mock: thousands of drones send position updates every second, operators watch a live map. Then rewrite your weakest step." },
+  { title: "Guided Practice: Ticketmaster", tier: "Premium", detail: "Press Start on Ticketmaster in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["Ticketmaster write-up", HI("/learn/system-design/problem-breakdowns/ticketmaster")]] },
+  { title: "Guided Practice: FB News Feed", tier: "Premium", detail: "Press Start on FB News Feed in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["News Feed write-up", HI("/learn/system-design/problem-breakdowns/fb-news-feed")]] },
+  { title: "Mock with Claude: sending commands over a flaky network", tier: "Free", detail: "Ask Claude for a 45-minute mock: send tasks to field devices that drop off the network, and make sure each task runs exactly once. Then rewrite your weakest step." },
+  { title: "Guided Practice: WhatsApp", tier: "Premium", detail: "Press Start on WhatsApp in the Guided Practice list.", links: [["Guided Practice list", HI("/practice/system-design")], ["WhatsApp write-up", HI("/learn/system-design/problem-breakdowns/whatsapp")]] },
+  { title: "Guided Practice: Uber", tier: "Premium", detail: "Press Start on Uber in the Guided Practice list. It's a Hard one.", links: [["Guided Practice list", HI("/practice/system-design")], ["Uber write-up", HI("/learn/system-design/problem-breakdowns/uber")]] },
+  { title: "Mock with Claude: sensor data pipeline for many sites", tier: "Free", detail: "Ask Claude for a 45-minute mock: collect sensor readings from hundreds of sites, store them, and alert within seconds. Then rewrite your weakest step." },
+  { title: "Hello Interview AI mock interview, 1 of 2", tier: "Premium", detail: "A full mock with Hello Interview's AI interviewer. The Live Practice page shows how many your plan includes.", links: [["Live Practice", HI("/live")]] },
+  { title: "Hello Interview AI mock interview, 2 of 2", tier: "Premium", detail: "Pick a problem you haven't seen. Compare the feedback with your first mock.", links: [["Live Practice", HI("/live")]] },
+  { title: "Peer mock interview", tier: "Free", detail: "One mock with a person, a friend or a peer mock site, on a problem from the Guided Practice list you haven't done." },
+];
+
 /* ===================== END OF PLAN DATA ===================== */
 
 export const DUR = { deep: 150, code: 50, drill: 30, sd: 45, lunch: 60, gap: 10 };
@@ -213,6 +258,7 @@ export const PLAN = [];
 export const STEP = {};
 (() => {
   let g = 0, hi = 0, sdc = 0, mlc = 0, dc = 0;
+  const ncUsed = {}, ncSeen = new Set();
   for (const ph of PHASES) {
     const blocks = [];
     ph.items = [];
@@ -229,10 +275,13 @@ export const STEP = {};
       const n = j / 2 + 1;
       const id = ph.id + ".d" + pad(n);
       const day = { id, phase: ph.id, n, g: g++, deep: blocks.slice(j, j + 2) };
-      day.code = { id: id + ".code", kind: "code", m: DUR.code, pat: PATTERNS[day.g % PATTERNS.length] };
+      const pat = PATTERNS[day.g % PATTERNS.length], list = NEETCODE[pat], k = ncUsed[pat] = (ncUsed[pat] ?? -1) + 1;
+      const [pname, pslug, pdiff] = list[k % list.length];
+      ncSeen.add(pslug);
+      day.code = { id: id + ".code", kind: "code", m: DUR.code, pat, prob: pname, diff: pdiff, again: k >= list.length, links: [["Open on NeetCode", NC(pslug)]] };
       if (ph.drill) day.drill = { id: id + ".drill", kind: "drill", m: DUR.drill, title: DRILLS[dc++ % DRILLS.length], detail: "From scratch in PyTorch or NumPy. No references for the first 20 minutes." };
       let sd;
-      if (ph.sd === "hi" && hi < 14) { hi++; sd = { title: `Hello Interview plan, session ${hi} of 14`, detail: "Follow the two-week system design plan." }; }
+      if (ph.sd === "hi" && hi < HI_PLAN.length) { const h = HI_PLAN[hi++]; sd = { ...h, part: `Hello Interview ${hi} of ${HI_PLAN.length}` }; }
       else if (ph.sd === "mock") sd = { title: "Mock interview", detail: "Alternate coding and system design. Record yourself or use a partner.", m: 60 };
       else if (ph.sd === "mix" && day.g % 2 === 0) sd = { title: "ML system design: " + ML_SD[mlc++ % ML_SD.length], detail: "Sketch it for 30 minutes, then check against How to Scale Your Model.", links: ["scale", "himl"] };
       else sd = { title: "Design " + SD[sdc++ % SD.length], detail: "Requirements, API, data model, scale, failure modes." };
@@ -243,6 +292,17 @@ export const STEP = {};
     }
     ph.days = PLAN.filter((d) => d.phase === ph.id);
   }
+  const DN = { E: "Easy", M: "Medium", H: "Hard" };
+  const unused = Object.entries(NEETCODE).flatMap(([pat, l]) => l.filter(([, s]) => !ncSeen.has(s)).map((x) => [pat, ...x]));
+  const spare = [...unused.filter((x) => x[3] === "E"), ...unused.filter((x) => x[3] === "M")];
+  let si = 0;
+  Object.keys(PINS).sort().forEach((ds) => (PINS[ds].items || []).forEach((x) => {
+    if (x.kind !== "code" || x.links || si >= spare.length) return;
+    const [pat, name, slug, diff] = spare[si++];
+    x.title = "Optional NeetCode: " + name;
+    x.detail = `${pat}, ${DN[diff]}. Skip it if the day is full.`;
+    x.links = [["Open on NeetCode", NC(slug)]];
+  }));
 })();
 export const ALL_PLAN_IDS = PLAN.flatMap((d) => d.all.map((x) => x.id));
 export const ITEM_MIN = {};
@@ -278,7 +338,8 @@ export function itemsFor(S, ds, settings) {
   else if (e.rest) L = [{ id: "rev." + ds, title: "Weekly review", detail: "Look back at the week, note what slipped, and move days if you need to.", m: 30, kind: "review" }];
   else if (e.day) {
     const p = e.day, fri = parse(ds).getDay() === 5;
-    L.push({ ...p.code, title: (fri ? "Rust" : "Python") + ": " + p.code.pat, detail: fri ? "Your one Rust day a week, to stay sharp." : "A NeetCode 150 problem in this pattern." });
+    const D = { E: "Easy", M: "Medium", H: "Hard" }[p.code.diff] || "";
+    L.push({ ...p.code, title: (fri ? "Rust" : "Python") + ": " + p.code.prob, detail: `NeetCode 150 · ${p.code.pat} · ${D}.` + (p.code.again ? " A second pass, to see if it sticks." : "") + (fri ? " Your one Rust day a week." : "") });
     L.push(p.deep[0]);
     if (p.deep[1]) { L.push({ id: null, title: "Lunch", m: DUR.lunch, kind: "break" }); L.push(p.deep[1]); }
     if (p.drill) L.push(p.drill);
@@ -294,4 +355,4 @@ export function itemsFor(S, ds, settings) {
 }
 export const countable = (L) => L.filter((x) => x.id && !x.opt);
 export const phaseColor = (id) => PH[id]?.color || "#9aa7ba";
-export const linkOf = (k) => LINKS[k];
+export const linkOf = (k) => (Array.isArray(k) ? k : LINKS[k]);

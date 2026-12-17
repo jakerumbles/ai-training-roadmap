@@ -437,3 +437,13 @@ button.g-label:not(:disabled):hover { background: var(--hover); }
 .ov-list li { font-size: 15px; line-height: 1.55; color: var(--text2); max-width: 68ch; }
 .ov-list li::marker { color: var(--accent); }
 @container (max-width: 560px) { .ov-card { padding: 22px 20px; gap: 24px; } }
+
+/* Free / Premium badge on Hello Interview slots */
+.tier { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.tier.free { color: #4fe0a5; background: color-mix(in srgb, #4fe0a5 14%, transparent); }
+.tier.premium { color: #ffb86b; background: color-mix(in srgb, #ffb86b 16%, transparent); }
+.blk-title a, .wi-title a { color: inherit; text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, currentColor 45%, transparent); }
+.blk-title a:hover, .wi-title a:hover { border-bottom-style: solid; }
+.blk-title a svg { margin-left: 6px; vertical-align: -1px; opacity: .7; }
+.blk-title .xlink { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 10px; border-bottom: 1px dashed var(--line2); text-decoration: none; }
+.blk-title .xlink:hover { color: var(--text); }
