@@ -470,7 +470,7 @@ function DayControls({ ctx, ds, e, st }) {
     <div className="card ctl"><h3>Want to study anyway?</h3><p>Studying this day pulls the whole plan one day earlier.</p><button className="btn wide" onClick={() => dayAction(ds, "work")}>Study this day</button></div>
   );
   if (e.pin) return (
-    <div className="card ctl"><h3>{e.pin.label}</h3><p>Trip days stay pinned to their dates, so moving other days never pushes study into your trip.</p></div>
+    <div className="card ctl"><h3>{e.pin.label}</h3><p>{/trip/i.test(e.pin.label) && !/before/i.test(e.pin.label) ? "Trip days stay pinned to their dates, so moving other days never pushes study into your trip." : "This day is pinned to its date, so moving other days never changes it."}</p></div>
   );
   return null;
 }

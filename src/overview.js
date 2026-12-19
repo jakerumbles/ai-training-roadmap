@@ -13,7 +13,7 @@ export const INTRO =
 /* One plain-language line per phase, keyed by phase id in plan.js.
    A phase missing here falls back to its goal from plan.js. */
 export const PHASE_PLAIN = {
-  warm: "Learn PyTorch, the Python library most models are written in, ending with coding along to Karpathy's \"Let's build GPT\".",
+  warm: "Finish the linear algebra behind LLMs on LearnHarness, then learn PyTorch, the Python library most models are written in, and end by coding along to Karpathy's \"Let's build GPT\".",
   a1: "Build and train a small language model from nothing: tokenizer, transformer, optimizer and training loop.",
   a2: "Make training fast: profile it, write a GPU attention kernel in Triton (FlashAttention-2), and split training across several GPUs.",
   a3: "Scaling laws: use small training runs to predict the best model size for a given compute budget.",

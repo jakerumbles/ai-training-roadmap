@@ -10,7 +10,7 @@ export const START = "2026-12-17";
 /* Days that are off by default (trips, holidays). The "Can't make today"
    button adds more in the browser. Format: "YYYY-MM-DD": "reason".
    A day off here and the same day off in the browser count once. */
-export const DAYS_OFF = { "2026-12-17": "Getting ready for the Poland trip. This day's work moved to your next study day." };
+export const DAYS_OFF = {};
 
 export const LINKS = {
   introyt: ["Introduction to PyTorch videos", "https://docs.pytorch.org/tutorials/beginner/introyt.html"],
@@ -35,6 +35,7 @@ export const PHASES = [
   { id: "warm", name: "PyTorch warm-up", short: "Warm-up", color: "#5cc8ff", sd: "hi", drill: false,
     goal: "Get fluent enough in PyTorch that Assignment 1 is about ideas, not syntax.",
     links: ["introyt", "raschka", "gpt"], steps: [
+    ["lh", "Finish LearnHarness: Linear Algebra for LLMs", 2, "Pick up at matrix as a map between spaces and shapes. Then dot product as similarity, softmax, matrix times matrix and transpose, token ID to embedding, attention with Q, K and V, nonlinearity, the transformer block, unembedding and the full forward pass. Reread anything new before moving on.", []],
     ["introyt", "PyTorch's Introduction to PyTorch video series, coding along", 2, "Tensors, autograd, nn.Module and a training loop. Type every example yourself.", ["introyt"]],
     ["raschka", "Raschka's PyTorch in One Hour, typed out and run", 1, "Work through the whole page in a notebook.", ["raschka"]],
     ["layers", "Your own Linear and Embedding layers from nn.Parameter", 1, "Use einsum, no nn.Linear or nn.Embedding. Assignment 1 asks for exactly this.", ["raschka"]],
@@ -157,8 +158,16 @@ export const PHASES = [
 
 /* Dates pinned to the calendar. replace: the whole day. extra: added items. */
 const TRIP = "Poland trip";
+const PRE = "Before the trip";
 export const PINS = {
-  "2026-12-19": { extra: [{ id: "pin.dl", title: "Download CS336 lectures 1 to 3 for the flight", m: 15, links: ["cs336"] }] },
+  "2026-12-17": { replace: true, label: PRE, items: [
+    { id: "pre.dml1268", title: "Deep-ML: Tensor Puzzle, Ones Vector from First Principles", detail: "Your first problem in the Becoming an ML Engineer collection.", m: 30, kind: "drill", links: [["Open on Deep-ML", "https://www.deep-ml.com/problems/1268"]] },
+    { id: "pre.lh17", title: "LearnHarness, Linear Algebra for LLMs: vectors, scaling, adding and weighted sums", m: 60, kind: "read" },
+  ] },
+  "2026-12-18": { replace: true, label: PRE, items: [
+    { id: "pre.lh18", title: "LearnHarness, Linear Algebra for LLMs: dot product and matrix times vector", m: 60, kind: "read" },
+  ] },
+  "2026-12-19": { replace: true, label: PRE, items: [{ id: "pin.dl", title: "Download CS336 lectures 1 to 3 for the flight", m: 15, links: ["cs336"], kind: "extra" }] },
   "2026-12-20": { replace: true, label: TRIP, items: [{ id: "pl.l1", title: "CS336 lecture 1, on the flight", m: 90, links: ["cs336"] }] },
   "2026-12-21": { replace: true, label: TRIP, items: [{ id: "pl.r12", title: "RLHF Book chapters 1 and 2", m: 120, links: ["rlhf"] }, { id: "pl.py21", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
   "2026-12-22": { replace: true, label: TRIP, items: [{ id: "pl.l2", title: "CS336 lecture 2", m: 90, links: ["cs336"] }, { id: "pl.py22", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
@@ -168,6 +177,9 @@ export const PINS = {
   "2026-12-26": { replace: true, label: TRIP, items: [{ id: "pl.l3", title: "CS336 lecture 3", m: 90, links: ["cs336"] }, { id: "pl.py26", title: "One Python problem", m: 45, opt: true, kind: "code" }] },
   "2026-12-27": { replace: true, label: TRIP, items: [{ id: "pl.r56", title: "RLHF Book chapters 5 and 6, on the flight home", m: 120, links: ["rlhf"] }] },
 };
+/* Work you did before the plan started, ticked for you the first time the
+   site loads. Unticking one sticks. */
+export const PRE_DONE = { "pre.dml1268": "2026-12-17", "pre.lh17": "2026-12-17", "pre.lh18": "2026-12-18" };
 export const TRIPS = [{ label: "Poland", start: "2026-12-20", end: "2026-12-27" }];
 
 const PATTERNS = ["Arrays and hashing", "Two pointers", "Sliding window", "Stack", "Binary search", "Linked list", "Trees", "Tries", "Heap and priority queue", "Backtracking", "Graphs", "Advanced graphs", "1-D dynamic programming", "2-D dynamic programming", "Greedy", "Intervals", "Math and geometry", "Bit manipulation"];
@@ -319,8 +331,8 @@ export function schedule(days, settings) {
   while (i < PLAN.length && guard++ < 2000) {
     const st = days[ds]?.state ?? (DAYS_OFF[ds] ? "off" : undefined);
     const pin = PINS[ds], dow = parse(ds).getDay();
-    if (st === "off") sched[ds] = { off: true, reason: days[ds]?.state === "off" ? "" : DAYS_OFF[ds] };
-    else if (pin && pin.replace) sched[ds] = { pin };
+    if (pin && pin.replace) sched[ds] = { pin };
+    else if (st === "off") sched[ds] = { off: true, reason: days[ds]?.state === "off" ? "" : DAYS_OFF[ds] };
     else if (rest.includes(dow) && st !== "work") sched[ds] = { rest: true };
     else { sched[ds] = { day: PLAN[i] }; dateOf[PLAN[i].id] = ds; i++; }
     if (pin && pin.extra && !sched[ds].off) sched[ds].extra = pin.extra;

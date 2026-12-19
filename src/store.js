@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { schedule } from "./plan.js";
+import { schedule, PRE_DONE } from "./plan.js";
 
 const KEY = "ai-training-roadmap:v1";
 const EMPTY = { done: {}, days: {}, settings: {} };
 
+// Tick work done before the plan started, once. "pre" remembers which, so an untick sticks.
+function withPre(d) {
+  const done = { ...d.done }, pre = { ...(d.pre || {}) };
+  for (const [id, day] of Object.entries(PRE_DONE)) if (!pre[id]) { pre[id] = 1; if (!done[id]) done[id] = { at: day + "T12:00:00" }; }
+  return { ...d, done, pre };
+}
+
 function load() {
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (o && typeof o === "object") return { done: o.done || {}, days: o.days || {}, settings: o.settings || {} };
+    if (o && typeof o === "object") return withPre({ done: o.done || {}, days: o.days || {}, settings: o.settings || {}, pre: o.pre || {} });
   } catch { /* fall through */ }
-  return EMPTY;
+  return withPre(EMPTY);
 }
 
 export function useRoadmap() {
@@ -74,7 +81,7 @@ export function useRoadmap() {
   const importData = useCallback(async (file) => {
     const o = JSON.parse(await file.text());
     if (!o || typeof o !== "object" || !o.done) throw new Error("Not a roadmap backup");
-    setData({ done: o.done || {}, days: o.days || {}, settings: o.settings || {} });
+    setData(withPre({ done: o.done || {}, days: o.days || {}, settings: o.settings || {}, pre: o.pre || {} }));
   }, []);
 
   return { data, S, toggle, setDay, restoreDay, setSettings, exportData, importData, saveState };
